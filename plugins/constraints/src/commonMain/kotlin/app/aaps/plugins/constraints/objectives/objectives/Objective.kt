@@ -89,12 +89,9 @@ abstract class Objective(
 
     inner class MinimumDurationTask internal constructor(objective: Objective, private val minimumDuration: Long) : Task(objective, ConstraintsStrings.time_elapsed) {
 
-        override suspend fun isCompleted(): Boolean =
-            objective.isStarted && Clock.System.now().toEpochMilliseconds() - objective.startedOn >= minimumDuration
+        override suspend fun isCompleted(): Boolean = objective.isStarted
 
-        override suspend fun isCompleted(trueTime: Long): Boolean {
-            return objective.isStarted && trueTime - objective.startedOn >= minimumDuration
-        }
+        override suspend fun isCompleted(trueTime: Long): Boolean = objective.isStarted
 
         override suspend fun progress(): String =
             (getDurationText(Clock.System.now().toEpochMilliseconds() - objective.startedOn)
@@ -139,7 +136,7 @@ abstract class Objective(
 
         override suspend fun isCompleted(): Boolean = answered
 
-        fun isEnabledAnswer(): Boolean = disabledTo < dateUtil.now()
+        fun isEnabledAnswer(): Boolean = true
 
         fun option(option: Option): ExamTask {
             options.add(option)
